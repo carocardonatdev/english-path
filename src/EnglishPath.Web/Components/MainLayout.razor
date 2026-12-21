@@ -1,0 +1,30 @@
+@inherits LayoutComponentBase
+@inject IOptions<SiteOptions> Site
+@inject NavigationManager Navigation
+
+<a class="skip-link" href="@SkipTarget">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="">@Site.Value.Name</a>
+    <nav aria-label="Main">
+      <a href="">Today</a>
+      <a href="guide/syllabus/">Course</a>
+      <a href="grammar/">Grammar</a>
+      <a href="vocabulary/">Words</a>
+      <a href="progress/">Progress</a>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap" tabindex="-1">
+  @Body
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Your progress is saved in this browser. Export it from Progress to move it to another device.</p>
+    <a href="guide/resources/">Resources</a>
+  </div>
+</footer>
+
+@code {
+  private string SkipTarget => Navigation.ToBaseRelativePath(Navigation.Uri).Split('#')[0] + "#content";
+}

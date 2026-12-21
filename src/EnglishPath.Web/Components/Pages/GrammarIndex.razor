@@ -1,0 +1,21 @@
+@page "/grammar"
+@inject CourseCatalog Catalog
+@inject IOptions<SiteOptions> Site
+
+<PageTitle>Grammar | @Site.Value.Name</PageTitle>
+
+<header class="page-header">
+  <h1>Grammar</h1>
+  <p>Short explanations in Spanish, with examples and a quick check. Each unit links to the ones it uses.</p>
+</header>
+
+<ul class="link-list grammar-list">
+  @foreach (var topic in Catalog.Grammar)
+  {
+    <li>
+      <a href="grammar/@topic.Slug/">@topic.Title</a>
+      <LevelBadge Level="@topic.Level" />
+      <span>@topic.Summary</span>
+    </li>
+  }
+</ul>

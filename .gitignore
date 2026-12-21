@@ -1,0 +1,29 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+publish/
+dist/
+.wrangler/
+
+# Editors
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Tests
+TestResults/
+
+# Local settings and secrets
+.env
+.env.*
+secrets.json
+*.pfx
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Personal notes
+private/

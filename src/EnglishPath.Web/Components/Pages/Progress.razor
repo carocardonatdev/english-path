@@ -1,0 +1,52 @@
+@page "/progress"
+@inject CourseCatalog Catalog
+@inject IOptions<SiteOptions> Site
+
+<PageTitle>Progress | @Site.Value.Name</PageTitle>
+
+<header class="page-header">
+  <h1>Progress</h1>
+  <p>Everything here is stored in this browser only.</p>
+</header>
+
+<section class="stats" aria-label="Totals">
+  <div><span class="stat" data-stat="streak">0</span><span>day streak</span></div>
+  <div><span class="stat" data-stat="week">0</span><span>minutes this week</span></div>
+  <div><span class="stat" data-stat="total">0</span><span>minutes in total</span></div>
+  <div><span class="stat" data-stat="lessons">0 / @Catalog.Lessons.Count</span><span>lessons done</span></div>
+  <div><span class="stat" data-stat="words">0</span><span>words learned</span></div>
+</section>
+
+<section>
+  <h2 class="section-title">Last 14 days</h2>
+  <ol class="days" data-days></ol>
+</section>
+
+<section>
+  <h2 class="section-title">Voice and speed</h2>
+  <p>Some voices sound much more natural than others. Try a few and keep the clearest one.</p>
+  <form class="settings" data-settings>
+    <label>Voice <select name="voice"></select></label>
+    <label>Speed
+      <select name="rate">
+        <option value="0.6">Very slow</option>
+        <option value="0.75">Slow</option>
+        <option value="0.85">Relaxed</option>
+        <option value="1">Normal</option>
+        <option value="1.1">Fast</option>
+      </select>
+    </label>
+    <button class="button button-quiet" type="button" data-test-voice>Test</button>
+  </form>
+  <p class="note" data-voice-note></p>
+</section>
+
+<section>
+  <h2 class="section-title">Move your progress</h2>
+  <p>Export a file on one device and import it on another. Importing replaces the progress in this browser.</p>
+  <p class="actions">
+    <button class="button button-quiet" type="button" data-export>Export progress</button>
+    <label class="button button-quiet">Import progress <input type="file" accept="application/json" data-import hidden /></label>
+  </p>
+  <p data-import-status role="status"></p>
+</section>

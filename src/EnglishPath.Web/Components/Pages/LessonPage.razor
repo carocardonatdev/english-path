@@ -1,0 +1,64 @@
+@page "/units/{UnitSlug}/{Slug}"
+@inject CourseCatalog Catalog
+@inject NavigationManager Navigation
+@inject IOptions<SiteOptions> Site
+
+@if (_lesson is not null)
+{
+  <PageTitle>@_lesson.Title | @Site.Value.Name</PageTitle>
+
+  <p class="back"><a href="units/@_lesson.Unit.Slug/">Unit @_lesson.Unit.Number: @_lesson.Unit.Title</a></p>
+  <article class="lesson" data-lesson-page="@_lesson.Id" data-minutes="@_lesson.Minutes">
+    <header class="page-header">
+      <p class="meta"><LevelBadge Level="@_lesson.Unit.Level" /> <span>Lesson @_lesson.Number · about @_lesson.Minutes minutes</span></p>
+      <h1>@_lesson.Title</h1>
+      <p>@_lesson.Summary</p>
+    </header>
+
+    <Markdown Text="@_lesson.Body" />
+
+    <section class="finish">
+      <h2>Finished?</h2>
+      <p data-complete-status>Mark the lesson as done to keep your streak and see the next one.</p>
+      <p class="actions">
+        <button class="button" type="button" data-complete>I finished this lesson</button>
+        @if (_next is not null)
+        {
+          <a class="button button-quiet" href="units/@_next.Id/">Next: @_next.Title</a>
+        }
+      </p>
+    </section>
+  </article>
+
+  <nav class="neighbours" aria-label="Other lessons">
+    @if (_previous is not null)
+    {
+      <a rel="prev" href="units/@_previous.Id/"><span>Previous</span> @_previous.Title</a>
+    }
+    @if (_next is not null)
+    {
+      <a rel="next" href="units/@_next.Id/"><span>Next</span> @_next.Title</a>
+    }
+  </nav>
+}
+
+@code {
+  [Parameter] public string UnitSlug { get; set; } = "";
+  [Parameter] public string Slug { get; set; } = "";
+
+  private Lesson? _lesson;
+  private Lesson? _previous;
+  private Lesson? _next;
+
+  protected override void OnParametersSet()
+  {
+    _lesson = Catalog.FindLesson(UnitSlug, Slug);
+    if (_lesson is null)
+    {
+      Navigation.NotFound();
+      return;
+    }
+
+    (_previous, _next) = Catalog.Neighbours(_lesson);
+  }
+}

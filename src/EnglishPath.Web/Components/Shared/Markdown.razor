@@ -1,0 +1,5 @@
+<div class="prose">@((MarkupString)MarkdownRenderer.ToHtml(Text))</div>
+
+@code {
+  [Parameter, EditorRequired] public string Text { get; set; } = "";
+}

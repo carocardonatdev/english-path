@@ -1,0 +1,31 @@
+@page "/grammar/{Slug}"
+@inject CourseCatalog Catalog
+@inject NavigationManager Navigation
+@inject IOptions<SiteOptions> Site
+
+@if (_topic is not null)
+{
+  <PageTitle>@_topic.Title | @Site.Value.Name</PageTitle>
+  <p class="back"><a href="grammar/">All grammar</a></p>
+  <header class="page-header">
+    <p class="meta"><LevelBadge Level="@_topic.Level" /></p>
+    <h1>@_topic.Title</h1>
+    <p>@_topic.Summary</p>
+  </header>
+  <Markdown Text="@_topic.Body" />
+}
+
+@code {
+  [Parameter] public string Slug { get; set; } = "";
+
+  private GrammarTopic? _topic;
+
+  protected override void OnParametersSet()
+  {
+    _topic = Catalog.FindGrammar(Slug);
+    if (_topic is null)
+    {
+      Navigation.NotFound();
+    }
+  }
+}

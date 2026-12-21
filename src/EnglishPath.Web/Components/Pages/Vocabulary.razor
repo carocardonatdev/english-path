@@ -1,0 +1,32 @@
+@page "/vocabulary"
+@inject CourseCatalog Catalog
+@inject IOptions<SiteOptions> Site
+
+<PageTitle>Words | @Site.Value.Name</PageTitle>
+
+<header class="page-header">
+  <h1>Words</h1>
+  <p>Say the meaning before you turn the card. Words you miss come back sooner; words you know come back later.</p>
+</header>
+
+<section class="flashcards" data-flashcards aria-live="polite">
+  <p>Loading your cards…</p>
+</section>
+<noscript><p>Flashcards need JavaScript.</p></noscript>
+
+<section>
+  <h2 class="section-title">All words</h2>
+  @foreach (var unit in Catalog.Units.Where(u => u.Vocabulary.Count > 0))
+  {
+    <h3>Unit @unit.Number: @unit.Title</h3>
+    <table class="vocab-table">
+      <thead><tr><th scope="col">Word</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead>
+      <tbody>
+        @foreach (var item in unit.Vocabulary)
+        {
+          <tr data-term="@item.Term"><td data-say>@item.Term</td><td>@item.Meaning</td><td data-say>@item.Example</td></tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

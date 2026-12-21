@@ -1,0 +1,61 @@
+@page "/units/{Slug}"
+@inject CourseCatalog Catalog
+@inject NavigationManager Navigation
+@inject IOptions<SiteOptions> Site
+
+@if (_unit is not null)
+{
+  <PageTitle>Unit @_unit.Number: @_unit.Title | @Site.Value.Name</PageTitle>
+
+  <header class="page-header">
+    <p class="meta"><LevelBadge Level="@_unit.Level" /> <span>Unit @_unit.Number</span></p>
+    <h1>@_unit.Title</h1>
+    <p>@_unit.Summary</p>
+  </header>
+
+  <section>
+    <h2 class="section-title">Lessons</h2>
+    <ol class="lesson-list">
+      @foreach (var lesson in Catalog.InUnit(_unit))
+      {
+        <li data-lesson="@lesson.Id">
+          <a href="units/@lesson.Id/">
+            <span class="lesson-title">@lesson.Title</span>
+            <span class="lesson-summary">@lesson.Summary</span>
+          </a>
+          <span class="lesson-meta"><span data-lesson-status></span> @lesson.Minutes min</span>
+        </li>
+      }
+    </ol>
+  </section>
+
+  @if (_unit.GrammarSlugs.Count > 0)
+  {
+    <section>
+      <h2 class="section-title">Grammar in this unit</h2>
+      <ul class="link-list">
+        @foreach (var topic in _unit.GrammarSlugs.Select(s => Catalog.FindGrammar(s)!))
+        {
+          <li><a href="grammar/@topic.Slug/">@topic.Title</a> <span>@topic.Summary</span></li>
+        }
+      </ul>
+    </section>
+  }
+
+  <Markdown Text="@_unit.Body" />
+}
+
+@code {
+  [Parameter] public string Slug { get; set; } = "";
+
+  private Unit? _unit;
+
+  protected override void OnParametersSet()
+  {
+    _unit = Catalog.FindUnit(Slug);
+    if (_unit is null)
+    {
+      Navigation.NotFound();
+    }
+  }
+}

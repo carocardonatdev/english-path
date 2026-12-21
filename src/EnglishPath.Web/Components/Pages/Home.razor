@@ -1,0 +1,56 @@
+@page "/"
+@inject CourseCatalog Catalog
+@inject IOptions<SiteOptions> Site
+
+<PageTitle>@Site.Value.Name</PageTitle>
+<HeadContent><meta name="description" content="@Site.Value.Description" /></HeadContent>
+
+@{ var first = Catalog.Lessons.FirstOrDefault(); }
+
+<section class="today" data-today>
+  <p class="eyebrow-date" data-today-date>Today</p>
+  @if (first is null)
+  {
+    <h1>No lessons yet</h1>
+    <p>Add a unit folder to <code>content/units/</code> to create the first one.</p>
+  }
+  else
+  {
+    <p class="today-unit" data-today-unit>Unit @first.Unit.Number · @first.Unit.Title</p>
+    <h1 data-today-title>@first.Title</h1>
+    <p data-today-summary>@first.Summary</p>
+    <p class="actions">
+      <a class="button" href="units/@first.Id/" data-today-link>Start lesson</a>
+      <a class="button button-quiet" href="vocabulary/">Review words <span data-due></span></a>
+    </p>
+    <p class="today-time" data-today-minutes>About @first.Minutes minutes</p>
+  }
+</section>
+
+<section class="stats" aria-label="Your progress">
+  <div><span class="stat" data-stat="streak">0</span><span>day streak</span></div>
+  <div><span class="stat" data-stat="week">0</span><span>minutes this week</span></div>
+  <div><span class="stat" data-stat="lessons">0 / @Catalog.Lessons.Count</span><span>lessons done</span></div>
+</section>
+
+<section class="units">
+  <h2>Your course</h2>
+  <ul class="unit-list">
+    @foreach (var unit in Catalog.Units)
+    {
+      var lessons = Catalog.InUnit(unit).ToList();
+      <li>
+        <a href="units/@unit.Slug/">
+          <span class="unit-number">@unit.Number</span>
+          <span class="unit-text">
+            <span class="unit-title">@unit.Title</span>
+            <span class="unit-summary">@unit.Summary</span>
+          </span>
+          <LevelBadge Level="@unit.Level" />
+          <span class="unit-progress" data-unit-progress="@unit.Slug" data-total="@lessons.Count">0 / @lessons.Count</span>
+        </a>
+      </li>
+    }
+  </ul>
+  <p class="more"><a href="guide/syllabus/">See the full plan from A2 to B2</a> · <a href="guide/how-to-study/">How to use this site</a></p>
+</section>

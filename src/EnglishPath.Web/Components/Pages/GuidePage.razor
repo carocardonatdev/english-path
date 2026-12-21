@@ -1,0 +1,29 @@
+@page "/guide/{Slug}"
+@inject CourseCatalog Catalog
+@inject NavigationManager Navigation
+@inject IOptions<SiteOptions> Site
+
+@if (_guide is not null)
+{
+  <PageTitle>@_guide.Title | @Site.Value.Name</PageTitle>
+  <header class="page-header">
+    <h1>@_guide.Title</h1>
+    <p>@_guide.Summary</p>
+  </header>
+  <Markdown Text="@_guide.Body" />
+}
+
+@code {
+  [Parameter] public string Slug { get; set; } = "";
+
+  private Guide? _guide;
+
+  protected override void OnParametersSet()
+  {
+    _guide = Catalog.FindGuide(Slug);
+    if (_guide is null)
+    {
+      Navigation.NotFound();
+    }
+  }
+}
