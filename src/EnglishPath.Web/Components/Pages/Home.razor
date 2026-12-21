@@ -8,7 +8,6 @@
 @{ var first = Catalog.Lessons.FirstOrDefault(); }
 
 <section class="today" data-today>
-  <p class="eyebrow-date" data-today-date>Today</p>
   @if (first is null)
   {
     <h1>No lessons yet</h1>
@@ -16,9 +15,10 @@
   }
   else
   {
-    <p class="today-unit" data-today-unit>Unit @first.Unit.Number · @first.Unit.Title</p>
+    <p class="today-date" data-today-date>Today</p>
     <h1 data-today-title>@first.Title</h1>
-    <p data-today-summary>@first.Summary</p>
+    <p class="today-unit" data-today-unit>Unit @first.Unit.Number · @first.Unit.Title</p>
+    <p class="today-summary" data-today-summary>@first.Summary</p>
     <p class="actions">
       <a class="button" href="units/@first.Id/" data-today-link>Start lesson</a>
       <a class="button button-quiet" href="vocabulary/">Review words <span data-due></span></a>
@@ -33,24 +33,26 @@
   <div><span class="stat" data-stat="lessons">0 / @Catalog.Lessons.Count</span><span>lessons done</span></div>
 </section>
 
-<section class="units">
-  <h2>Your course</h2>
-  <ul class="unit-list">
-    @foreach (var unit in Catalog.Units)
-    {
-      var lessons = Catalog.InUnit(unit).ToList();
-      <li>
-        <a href="units/@unit.Slug/">
-          <span class="unit-number">@unit.Number</span>
-          <span class="unit-text">
+@foreach (var stage in Catalog.Units.GroupBy(u => u.Level))
+{
+  var units = stage.ToList();
+  <section class="unit-group">
+    <h2>@stage.Key <span>Units @units.First().Number–@units.Last().Number</span></h2>
+    <ul class="unit-grid">
+      @foreach (var unit in units)
+      {
+        var lessons = Catalog.InUnit(unit).Count();
+        <li>
+          <a class="unit-card" href="units/@unit.Slug/">
+            <UnitIcon Name="@unit.Icon" />
+            <span class="unit-number">Unit @unit.Number</span>
             <span class="unit-title">@unit.Title</span>
-            <span class="unit-summary">@unit.Summary</span>
-          </span>
-          <LevelBadge Level="@unit.Level" />
-          <span class="unit-progress" data-unit-progress="@unit.Slug" data-total="@lessons.Count">0 / @lessons.Count</span>
-        </a>
-      </li>
-    }
-  </ul>
-  <p class="more"><a href="guide/syllabus/">See the full plan from A2 to B2</a> · <a href="guide/how-to-study/">How to use this site</a></p>
-</section>
+            <span class="unit-progress" data-unit-progress="@unit.Slug" data-total="@lessons" style="--done:0">0 / @lessons</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+}
+
+<p class="more"><a href="guide/syllabus/">See the full plan from A2 to B2</a> · <a href="guide/how-to-study/">How to use this site</a> · <a href="guide/how-to-watch/">Learn with series</a></p>

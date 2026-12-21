@@ -2,6 +2,7 @@
 title: Problems and solutions
 number: 6
 level: A2
+icon: wrench
 summary: Give advice, explain rules and talk about what you can and can't do. Can, could, have to, should.
 grammar: [modal-verbs]
 ---

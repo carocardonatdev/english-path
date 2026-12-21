@@ -2,6 +2,7 @@
 title: Experience
 number: 5
 level: A2
+icon: award
 summary: Talk about your experience and what you have or haven't done yet. Present perfect.
 grammar: [present-perfect, present-perfect-or-past]
 ---

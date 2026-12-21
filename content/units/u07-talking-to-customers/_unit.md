@@ -2,6 +2,7 @@
 title: Talking to customers
 number: 7
 level: A2
+icon: headphones
 summary: Make polite requests, offer help and handle a customer call. Could you, would you, would like, I'd like.
 grammar: [polite-requests]
 ---

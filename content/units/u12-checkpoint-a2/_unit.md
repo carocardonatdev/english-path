@@ -2,6 +2,7 @@
 title: Checkpoint A2+
 number: 12
 level: A2
+icon: flag
 summary: Review the whole A2 stage, test your listening and speaking, and measure your progress.
 grammar: [present-simple, past-simple, present-perfect-or-past, will-and-going-to, modal-verbs, comparatives, for-and-since]
 ---

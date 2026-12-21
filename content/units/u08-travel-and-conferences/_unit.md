@@ -2,6 +2,7 @@
 title: Travel and conferences
 number: 8
 level: A2
+icon: plane
 summary: Ask questions at the airport, the hotel and a tech conference. Questions, there is and there are.
 grammar: [questions, there-is-there-are]
 ---

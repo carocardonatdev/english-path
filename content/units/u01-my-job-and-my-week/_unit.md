@@ -2,6 +2,7 @@
 title: My job and my week
 number: 1
 level: A2
+icon: briefcase
 summary: Talk about your routine and what you are working on now. Present simple and present continuous.
 grammar: [present-simple, present-continuous, simple-or-continuous, s-endings, contractions]
 ---

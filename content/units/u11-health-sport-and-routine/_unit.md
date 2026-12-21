@@ -2,6 +2,7 @@
 title: Health, sport and routine
 number: 11
 level: A2
+icon: activity
 summary: Talk about sport, habits and how you feel. Adverbs and common phrasal verbs.
 grammar: [adverbs, phrasal-verbs-basics]
 ---

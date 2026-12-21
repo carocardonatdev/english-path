@@ -1,0 +1,5 @@
+<svg class="unit-icon" aria-hidden="true"><use href="icons.svg#@(Name.Length > 0 ? Name : "book")"></use></svg>
+
+@code {
+  [Parameter, EditorRequired] public string Name { get; set; } = "";
+}

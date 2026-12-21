@@ -2,6 +2,7 @@
 title: How long?
 number: 10
 level: A2
+icon: hourglass
 summary: Talk about how long you have done things. Present perfect with for and since, and how long questions.
 grammar: [for-and-since]
 ---

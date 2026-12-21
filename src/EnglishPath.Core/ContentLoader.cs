@@ -83,7 +83,7 @@ public static partial class ContentLoader
         CheckWidgets(matter.Body, name, errors);
         return errors.Count == before
             ? new Unit(slug, number, matter.Get("title"), matter.Get("level"), matter.Get("summary"),
-                matter.GetList("grammar"), matter.Body, Widgets.ParseVocabulary(matter.Body))
+                matter.GetList("grammar"), matter.Body, Widgets.ParseVocabulary(matter.Body), matter.Get("icon"))
             : null;
     }
 

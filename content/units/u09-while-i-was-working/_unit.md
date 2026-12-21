@@ -2,6 +2,7 @@
 title: While I was working
 number: 9
 level: A2
+icon: zap
 summary: Tell richer stories with background and interruptions. Past continuous and past simple.
 grammar: [past-continuous]
 ---

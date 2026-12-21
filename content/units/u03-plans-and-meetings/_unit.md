@@ -2,6 +2,7 @@
 title: Plans and meetings
 number: 3
 level: A2
+icon: calendar
 summary: Talk about plans, schedule meetings and make quick decisions. Going to, present continuous for the future, and will.
 grammar: [future-going-to, will-and-going-to]
 ---

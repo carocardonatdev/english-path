@@ -86,6 +86,7 @@ Create a folder in `content/units/` with a `_unit.md` file:
 title: What happened?
 number: 2
 level: A2
+icon: history
 summary: Tell stories about your weekend or a problem at work.
 grammar: [past-simple, irregular-verbs]
 ---
@@ -98,7 +99,7 @@ yesterday | ayer | Yesterday I worked until seven.
 ```
 ````
 
-Every line in a `vocab` block becomes a flashcard.
+Every line in a `vocab` block becomes a flashcard. `icon` is the name of an icon in `src/EnglishPath.Web/wwwroot/icons.svg` ([Lucide](https://lucide.dev) icons).
 
 ### A lesson
 

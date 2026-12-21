@@ -9,7 +9,8 @@ public sealed record Unit(
     string Summary,
     IReadOnlyList<string> GrammarSlugs,
     string Body,
-    IReadOnlyList<VocabItem> Vocabulary);
+    IReadOnlyList<VocabItem> Vocabulary,
+    string Icon = "");
 
 /// <summary>One Markdown file inside a unit folder.</summary>
 public sealed record Lesson(string Slug, Unit Unit, int Number, string Title, int Minutes, string Summary, string Body)

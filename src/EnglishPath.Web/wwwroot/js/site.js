@@ -799,7 +799,10 @@ async function refreshStats() {
 
   for (const node of document.querySelectorAll("[data-unit-progress]")) {
     const inUnit = course.filter(l => l.unit === node.dataset.unitProgress);
-    node.textContent = `${inUnit.filter(l => state.lessons[l.id]).length} / ${inUnit.length}`;
+    const done = inUnit.filter(l => state.lessons[l.id]).length;
+    node.textContent = `${done} / ${inUnit.length}`;
+    node.style.setProperty("--done", inUnit.length ? done / inUnit.length : 0);
+    node.classList.toggle("is-complete", done > 0 && done === inUnit.length);
   }
 
   const card = document.querySelector("[data-today]");

@@ -2,6 +2,7 @@
 title: What happened?
 number: 2
 level: A2
+icon: history
 summary: Tell stories about your weekend, a problem at work or a project. Past simple.
 grammar: [past-simple, irregular-verbs, ed-endings]
 ---

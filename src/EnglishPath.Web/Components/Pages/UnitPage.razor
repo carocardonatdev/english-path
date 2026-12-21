@@ -7,8 +7,10 @@
 {
   <PageTitle>Unit @_unit.Number: @_unit.Title | @Site.Value.Name</PageTitle>
 
+  <p class="back"><a href="">All units</a></p>
   <header class="page-header">
-    <p class="meta"><LevelBadge Level="@_unit.Level" /> <span>Unit @_unit.Number</span></p>
+    <UnitIcon Name="@_unit.Icon" />
+    <p class="meta"><LevelBadge Level="@_unit.Level" /> <span>Unit @_unit.Number · @Catalog.InUnit(_unit).Count() lessons</span></p>
     <h1>@_unit.Title</h1>
     <p>@_unit.Summary</p>
   </header>

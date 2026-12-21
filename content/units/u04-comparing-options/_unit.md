@@ -2,6 +2,7 @@
 title: Comparing options
 number: 4
 level: A2
+icon: scale
 summary: Compare tools, jobs and solutions, and explain which one is best. Comparatives and superlatives.
 grammar: [comparatives, superlatives]
 ---

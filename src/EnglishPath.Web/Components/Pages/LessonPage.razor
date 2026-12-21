@@ -10,7 +10,7 @@
   <p class="back"><a href="units/@_lesson.Unit.Slug/">Unit @_lesson.Unit.Number: @_lesson.Unit.Title</a></p>
   <article class="lesson" data-lesson-page="@_lesson.Id" data-minutes="@_lesson.Minutes">
     <header class="page-header">
-      <p class="meta"><LevelBadge Level="@_lesson.Unit.Level" /> <span>Lesson @_lesson.Number · about @_lesson.Minutes minutes</span></p>
+      <p class="meta"><LevelBadge Level="@_lesson.Unit.Level" /> <span>Lesson @_lesson.Number of @Catalog.InUnit(_lesson.Unit).Count() · about @_lesson.Minutes minutes</span></p>
       <h1>@_lesson.Title</h1>
       <p>@_lesson.Summary</p>
     </header>
