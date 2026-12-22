@@ -4,6 +4,8 @@ level: A2
 order: 7
 summary: Los 40 verbos irregulares más usados en el trabajo, con práctica.
 ---
+> 📘 La lista completa, con buscador, audio, ejemplos y práctica, está en [Verbs](verbs/).
+
 ## Los más importantes
 
 Apréndelos en grupos. Los tienes también como tarjetas si los añades al vocabulario.

@@ -22,6 +22,8 @@ summary: Experiencias y cosas que conectan el pasado con el presente. I've worke
 
 ## Participios irregulares más usados
 
+Para ver todos los participios, abre [Verbs](verbs/).
+
 | Base | Pasado | Participio |
 |---|---|---|
 | be | was / were | **been** |

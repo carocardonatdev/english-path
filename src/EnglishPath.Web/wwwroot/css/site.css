@@ -337,6 +337,36 @@ input.shown { border-style: dashed; }
 .card-meaning { font-size: 1.2rem; color: var(--accent); font-weight: 500; }
 .card-example { color: var(--text-soft); }
 
+/* Verbs */
+
+.verb-tools { max-width: 46rem; margin-bottom: 1rem; }
+input[type="search"] { width: 100%; font: inherit; font-size: 1rem; color: inherit; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 0.5rem; padding: 0.7rem 1rem; margin-bottom: 0.75rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tab { font: inherit; font-size: 0.875rem; padding: 0.35rem 0.85rem; border: 1px solid var(--line-strong); border-radius: 1rem; background: var(--surface); color: var(--text-soft); cursor: pointer; }
+.tab span { color: var(--text-soft); margin-left: 0.2rem; }
+.tab[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--page); }
+.tab[aria-pressed="true"] span { color: inherit; opacity: 0.7; }
+.verb-table, .forms, .tenses { max-width: 46rem; }
+.verb-table td:first-child a { font-weight: 500; text-decoration: none; }
+.verb-table td:first-child a:hover { text-decoration: underline; }
+.verb-table .meaning { color: var(--text-soft); }
+.forms td { font-weight: 500; }
+.tenses th[scope="row"] { font-weight: 500; white-space: nowrap; }
+.tenses th[scope="row"] a { color: var(--text); text-decoration: none; }
+.tenses th[scope="row"] a:hover { color: var(--accent); }
+.examples { list-style: none; padding: 0; margin: 0; max-width: 46rem; }
+.examples li { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding-block: 0.6rem; border-bottom: 1px solid var(--line); }
+.example-label { font-size: 0.875rem; color: var(--text-soft); }
+.example-label small { display: block; font-size: 0.8rem; color: var(--accent); }
+.examples strong, .memory-sentence strong { color: var(--accent); font-weight: 600; }
+.memory { max-width: 46rem; }
+.memory-sentence { margin: 0; padding: 1.1rem 1.25rem; font-size: 1.15rem; line-height: 1.55; background: var(--accent-soft); border-radius: 0.75rem; }
+.verb-practice { max-width: 46rem; margin-top: 3rem; }
+.verb-card { min-height: 0; padding: 1.5rem; }
+.verb-inputs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1rem; margin-top: 1rem; }
+.verb-inputs label { display: grid; gap: 0.25rem; font-size: 0.875rem; color: var(--text-soft); text-align: left; }
+.verb-inputs input { width: 12rem; font-size: 1rem; }
+
 /* Progress */
 
 .days { list-style: none; padding: 0; margin: 0; }
@@ -348,6 +378,8 @@ input.shown { border-style: dashed; }
 .settings select { max-width: 100%; }
 
 @media (max-width: 34rem) {
+  .examples li { grid-template-columns: 1fr; gap: 0.1rem; }
+  .tenses { display: block; overflow-x: auto; }
   .unit-grid { grid-template-columns: 1fr 1fr; }
   .unit-card { padding: 0.95rem; }
   .lesson-list li { flex-wrap: wrap; gap: 0 0.75rem; }

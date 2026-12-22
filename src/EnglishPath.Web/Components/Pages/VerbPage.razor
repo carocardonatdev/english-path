@@ -1,0 +1,146 @@
+@page "/verbs/{Slug}"
+@inject CourseCatalog Catalog
+@inject NavigationManager Navigation
+@inject IOptions<SiteOptions> Site
+@using System.Text.RegularExpressions
+
+@if (_verb is { } v)
+{
+  var past = v.Past[0];
+  var part = v.Participle[0];
+
+  <PageTitle>@v.Base | Verbs | @Site.Value.Name</PageTitle>
+  <p class="back"><a href="verbs/">All verbs</a></p>
+
+  <header class="page-header">
+    <p class="meta">
+      <span class="level @(v.IsRegular ? "level-a2" : "level-b2")">@(v.IsRegular ? "Regular" : "Irregular")</span>
+      @if (v.IsRegular)
+      {
+        <span>-ed sounds like @Sound(v.Sound)</span>
+      }
+    </p>
+    <h1>@v.Base</h1>
+    <p>@v.Meaning</p>
+  </header>
+
+  <table class="forms">
+    <thead><tr><th scope="col">Base</th><th scope="col">Past</th><th scope="col">Participle</th><th scope="col">-ing</th><th scope="col">He / she / it</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-say="@v.Base">@v.Base</td>
+        <td data-say="@string.Join(", ", v.Past)">@string.Join(" / ", v.Past)</td>
+        <td data-say="@string.Join(", ", v.Participle)">@string.Join(" / ", v.Participle)</td>
+        <td data-say="@v.Ing">@v.Ing</td>
+        <td data-say="@v.ThirdPerson">@v.ThirdPerson</td>
+      </tr>
+    </tbody>
+  </table>
+
+  @if (v.Memory.Length > 0)
+  {
+    <section class="memory">
+      <h2 class="section-title">Remember it</h2>
+      <p class="memory-sentence" data-say="@v.Memory">@Mark(v, v.Memory)</p>
+      <p class="note">Say it out loud three times. The three forms come in order: base, past, past participle.</p>
+    </section>
+  }
+
+  <section>
+    <h2 class="section-title">Examples</h2>
+    <ul class="examples">
+      <li><span class="example-label">Present <small>@v.Base / @v.ThirdPerson</small></span><span data-say="@v.PresentExample">@Mark(v, v.PresentExample)</span></li>
+      <li><span class="example-label">Past <small>@string.Join(" / ", v.Past)</small></span><span data-say="@v.PastExample">@Mark(v, v.PastExample)</span></li>
+      <li><span class="example-label">Present perfect <small>have / has @string.Join(" / ", v.Participle)</small></span><span data-say="@v.PerfectExample">@Mark(v, v.PerfectExample)</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="section-title">In every tense</h2>
+    <p class="note">The pattern for each tense, with this verb. The examples above show it in real sentences.</p>
+    <table class="tenses">
+      <thead><tr><th scope="col">Tense</th><th scope="col">Affirmative</th><th scope="col">Negative</th><th scope="col">Question</th></tr></thead>
+      <tbody>
+        @foreach (var row in Tenses(v, past, part))
+        {
+          <tr>
+            <th scope="row"><a href="grammar/@row.Grammar/">@row.Name</a></th>
+            <td data-say="@row.Yes">@row.Yes</td>
+            <td data-say="@row.No">@row.No</td>
+            <td data-say="@row.Ask">@row.Ask</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+  var (previous, next) = Neighbours(v);
+  <nav class="neighbours" aria-label="Other verbs">
+    @if (previous is not null)
+    {
+      <a rel="prev" href="verbs/@previous.Slug/"><span>Previous</span> @previous.Base</a>
+    }
+    @if (next is not null)
+    {
+      <a rel="next" href="verbs/@next.Slug/"><span>Next</span> @next.Base</a>
+    }
+  </nav>
+}
+
+@code {
+  [Parameter] public string Slug { get; set; } = "";
+
+  private Verb? _verb;
+
+  private sealed record Tense(string Name, string Grammar, string Yes, string No, string Ask);
+
+  protected override void OnParametersSet()
+  {
+    _verb = Catalog.FindVerb(Slug);
+    if (_verb is null)
+    {
+      Navigation.NotFound();
+    }
+  }
+
+  private static MarkupString Mark(Verb verb, string sentence) => new(VerbHighlighter.Highlight(verb, sentence));
+
+  private static string Sound(EdSound sound) => sound switch
+  {
+    EdSound.T => "/t/, as in worked",
+    EdSound.D => "/d/, as in played",
+    _ => "/ɪd/, an extra syllable, as in started"
+  };
+
+  // Verbs about the weather use "it"; every other verb uses "she".
+  private static IEnumerable<Tense> Tenses(Verb v, string past, string part)
+  {
+    var weather = v.Base is "rain" or "snow" or "drizzle";
+    var s = weather ? "It" : "She";
+    // Verbs that end in a preposition (listen to, look at) need an object: "She listens to it."
+    var it = Regex.IsMatch(v.Base, " (to|at|about|with)$") ? " it" : "";
+    var b = v.Base + it;
+    var third = v.ThirdPerson + it;
+    var ing = v.Ing + it;
+    past += it;
+    part += it;
+    return
+    [
+      new("Present simple", "present-simple", $"{s} {third}.", $"{s} doesn't {b}.", $"Does {s.ToLowerInvariant()} {b}?"),
+      new("Present continuous", "present-continuous", $"{s}'s {ing}.", $"{s} isn't {ing}.", $"Is {s.ToLowerInvariant()} {ing}?"),
+      new("Past simple", "past-simple", $"{s} {past}.", $"{s} didn't {b}.", $"Did {s.ToLowerInvariant()} {b}?"),
+      new("Past continuous", "past-continuous", $"{s} was {ing}.", $"{s} wasn't {ing}.", $"Was {s.ToLowerInvariant()} {ing}?"),
+      new("Present perfect", "present-perfect", $"{s}'s {part}.", $"{s} hasn't {part}.", $"Has {s.ToLowerInvariant()} {part}?"),
+      new("Going to", "future-going-to", $"{s}'s going to {b}.", $"{s} isn't going to {b}.", $"Is {s.ToLowerInvariant()} going to {b}?"),
+      new("Will", "will-and-going-to", $"{s}'ll {b}.", $"{s} won't {b}.", $"Will {s.ToLowerInvariant()} {b}?"),
+      new("Modal: can", "modal-verbs", $"{s} can {b}.", $"{s} can't {b}.", $"Can {s.ToLowerInvariant()} {b}?")
+    ];
+  }
+
+  private (Verb? Previous, Verb? Next) Neighbours(Verb verb)
+  {
+    var list = Catalog.Verbs.ToList();
+    var i = list.IndexOf(verb);
+    return (i > 0 ? list[i - 1] : null, i + 1 < list.Count ? list[i + 1] : null);
+  }
+}

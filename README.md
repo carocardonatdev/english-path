@@ -15,6 +15,7 @@ Every lesson takes about 60 minutes and follows the same rhythm: listen before y
   - **Shadowing:** listen, record yourself, play it back, and (in Chrome and Edge) see which words were understood.
   - **Fix the sentence**, **word order** with clickable chips, **speaking** with a timer, transcript, words per minute and target words, and **writing** with a saved answer and a model answer.
 - **Grammar pages** explained in Spanish, with their own exercises.
+- **Verbs:** 176 regular and irregular verbs with past, participle, meaning, IT-focused examples, a memory sentence, every tense of the course and a practice mode that repeats the verbs you miss.
 - **Flashcards** for every unit's vocabulary, with spaced repetition (Leitner boxes).
 - **Progress:** daily streak, minutes per week, finished lessons and words learned. Progress is saved in the browser and can be exported and imported as JSON.
 - **External resources per unit:** YouTube searches and channels, a series or movie that fits the topic, YouGlish phrases and a weekend plan.
@@ -175,6 +176,16 @@ A model answer goes here.
 | `speak` | The prompt, then `---` and an optional `use:` line with target words. |
 | `write` | The prompt, then `---` and a model answer. |
 | `vocab` | `word \| meaning \| example`. |
+
+### Verbs
+
+Verbs live in `content/verbs.txt`, one per line:
+
+```
+base | past | participle | meaning | present example | past example | present perfect example | memory sentence
+```
+
+The memory sentence uses the three forms in a row ("I write tests, I wrote ten today, and I've written a hundred"). On the verb page, every form of the verb is highlighted in the examples. Use ` / ` for alternatives (`gotten / got`). The site works out the -ing and he/she forms, whether the verb is regular, and how its -ed sounds.
 
 ### A grammar page or guide
 

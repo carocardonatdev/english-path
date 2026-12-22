@@ -13,6 +13,8 @@ grammar: [for-and-since]
 - Talk about your career, your city and your habits over time.
 - Avoid the classic mistake *I work here since 2020*.
 
+> 📘 Practice all the verbs, with their past, participle and examples, in the [Verbs](verbs/) section.
+
 ## Words for this unit
 
 ```vocab

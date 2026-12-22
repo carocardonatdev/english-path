@@ -45,6 +45,8 @@ public static partial class ContentLoader
         var guides = ReadPages(Path.Combine(contentPath, "guides"), "guides", errors, (slug, matter, name) =>
             new Guide(slug, matter.Get("title"), matter.Get("summary"), Number(matter, "order", name, errors), matter.Body));
 
+        var verbs = VerbLoader.Load(contentPath, errors);
+
         errors.AddRange(units.GroupBy(u => u.Number).Where(g => g.Count() > 1)
             .Select(g => $"units: number {g.Key} is used by {string.Join(" and ", g.Select(u => u.Slug))}"));
         errors.AddRange(lessons.GroupBy(l => (l.Unit, l.Number)).Where(g => g.Count() > 1)
@@ -54,7 +56,7 @@ public static partial class ContentLoader
             .Select(s => $"units/{u.Slug}/{UnitFileName}: grammar page '{s}' does not exist")));
 
         return errors.Count == 0
-            ? new CourseCatalog(units, lessons, grammar, guides)
+            ? new CourseCatalog(units, lessons, grammar, guides, verbs)
             : throw new ContentException(errors);
     }
 

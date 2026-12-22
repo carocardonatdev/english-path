@@ -51,6 +51,16 @@ public static class WebHost
             Unit = u.Slug,
             UnitNumber = u.Number
         })));
+        app.MapGet("/verbs.json", (CourseCatalog catalog) => catalog.Verbs.Select(v => new
+        {
+            v.Base,
+            v.Past,
+            v.Participle,
+            v.Meaning,
+            v.Slug,
+            v.Memory,
+            Regular = v.IsRegular
+        }));
         app.MapRazorComponents<App>();
 
         return app;

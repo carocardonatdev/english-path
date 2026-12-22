@@ -5,7 +5,8 @@ public sealed class CourseCatalog(
     IEnumerable<Unit> units,
     IEnumerable<Lesson> lessons,
     IEnumerable<GrammarTopic> grammar,
-    IEnumerable<Guide> guides)
+    IEnumerable<Guide> guides,
+    IEnumerable<Verb>? verbs = null)
 {
     public IReadOnlyList<Unit> Units { get; } = units.OrderBy(u => u.Number).ToArray();
 
@@ -15,6 +16,10 @@ public sealed class CourseCatalog(
         grammar.OrderBy(g => g.Order).ThenBy(g => g.Title, StringComparer.Ordinal).ToArray();
 
     public IReadOnlyList<Guide> Guides { get; } = guides.OrderBy(g => g.Order).ToArray();
+
+    public IReadOnlyList<Verb> Verbs { get; } = verbs?.ToArray() ?? [];
+
+    public Verb? FindVerb(string slug) => Verbs.FirstOrDefault(v => v.Slug == slug);
 
     public Unit? FindUnit(string slug) => Units.FirstOrDefault(u => u.Slug == slug);
 

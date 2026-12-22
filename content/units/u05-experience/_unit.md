@@ -13,6 +13,8 @@ grammar: [present-perfect, present-perfect-or-past]
 - Decir qué ya hiciste y qué falta: *already, yet, just*.
 - Elegir entre *I've worked* y *I worked*.
 
+> 📘 Practica todos los verbos, con su pasado, participio y ejemplos, en la sección [Verbs](verbs/).
+
 ## Palabras de la unidad
 
 ```vocab

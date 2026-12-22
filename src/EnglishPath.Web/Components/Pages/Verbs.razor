@@ -1,0 +1,50 @@
+@page "/verbs"
+@inject CourseCatalog Catalog
+@inject IOptions<SiteOptions> Site
+
+<PageTitle>Verbs | @Site.Value.Name</PageTitle>
+
+@{
+  var regular = Catalog.Verbs.Count(v => v.IsRegular);
+  var irregular = Catalog.Verbs.Count - regular;
+}
+
+<header class="page-header">
+  <h1>Verbs</h1>
+  <p>@Catalog.Verbs.Count verbs with their past and past participle, examples and every tense of the course. Open a verb to see it conjugated.</p>
+  <p class="actions">
+    <a class="button" href="verbs/#practice">Practice the forms</a>
+    <a class="button button-quiet" href="grammar/irregular-verbs/">How irregular verbs work</a>
+  </p>
+</header>
+
+<section class="verb-tools" data-verb-tools>
+  <input type="search" placeholder="Search a verb in English or Spanish" aria-label="Search verbs" data-verb-search />
+  <div class="tabs" role="group" aria-label="Show">
+    <button type="button" class="tab" aria-pressed="true" data-verb-filter="all">All <span>@Catalog.Verbs.Count</span></button>
+    <button type="button" class="tab" aria-pressed="false" data-verb-filter="irregular">Irregular <span>@irregular</span></button>
+    <button type="button" class="tab" aria-pressed="false" data-verb-filter="regular">Regular <span>@regular</span></button>
+  </div>
+</section>
+
+<table class="verb-table">
+  <thead><tr><th scope="col">Base</th><th scope="col">Past</th><th scope="col">Participle</th><th scope="col">Meaning</th></tr></thead>
+  <tbody>
+    @foreach (var verb in Catalog.Verbs)
+    {
+      <tr data-verb-row data-kind="@(verb.IsRegular ? "regular" : "irregular")" data-search="@($"{verb.Base} {string.Join(' ', verb.Past)} {string.Join(' ', verb.Participle)} {verb.Meaning}".ToLowerInvariant())">
+        <td><a href="verbs/@verb.Slug/">@verb.Base</a></td>
+        <td data-say="@string.Join(", ", verb.Past)">@string.Join(" / ", verb.Past)</td>
+        <td data-say="@string.Join(", ", verb.Participle)">@string.Join(" / ", verb.Participle)</td>
+        <td class="meaning">@verb.Meaning</td>
+      </tr>
+    }
+  </tbody>
+</table>
+<p class="note" data-verb-empty hidden>No verbs match your search.</p>
+
+<section id="practice" class="verb-practice">
+  <h2 class="section-title">Practice</h2>
+  <p>Write the past and the past participle. Verbs you get wrong come back more often. The filter above (all, irregular, regular) also applies here.</p>
+  <div class="card verb-card" data-verb-practice aria-live="polite"><p>Loading…</p></div>
+</section>

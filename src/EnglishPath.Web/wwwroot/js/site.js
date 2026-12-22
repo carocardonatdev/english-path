@@ -3,7 +3,7 @@
 // Storage
 
 const KEY = "english-path:v1";
-const EMPTY = () => ({ lessons: {}, days: {}, cards: {}, writing: {}, newCards: {}, settings: {} });
+const EMPTY = () => ({ lessons: {}, days: {}, cards: {}, writing: {}, newCards: {}, verbs: {}, settings: {} });
 const state = load();
 
 function load() {
@@ -644,7 +644,7 @@ for (const code of document.querySelectorAll("pre > code[class^='language-']")) 
 }
 
 for (const cell of document.querySelectorAll("[data-say]")) {
-  cell.prepend(sayButton(cell.textContent.trim()));
+  cell.prepend(sayButton(cell.dataset.say || cell.textContent.trim()));
 }
 
 // Lesson pages: time spent and completion
@@ -893,3 +893,127 @@ document.querySelector("[data-import]")?.addEventListener("change", async event 
     status.textContent = "That file is not an English Path progress file.";
   }
 });
+
+// Verbs: search, filter and practice
+
+const verbTools = document.querySelector("[data-verb-tools]");
+if (verbTools) {
+  const search = verbTools.querySelector("[data-verb-search]");
+  const tabs = [...verbTools.querySelectorAll("[data-verb-filter]")];
+  const rows = [...document.querySelectorAll("[data-verb-row]")];
+  const empty = document.querySelector("[data-verb-empty]");
+  let kind = "all";
+  const plain = text => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const apply = () => {
+    const query = plain(search.value.trim());
+    let shown = 0;
+    for (const row of rows) {
+      const visible = (kind === "all" || row.dataset.kind === kind) && plain(row.dataset.search).includes(query);
+      row.hidden = !visible;
+      if (visible) shown++;
+    }
+    empty.hidden = shown > 0;
+  };
+  search.addEventListener("input", apply);
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => {
+      kind = tab.dataset.verbFilter;
+      tabs.forEach(t => t.setAttribute("aria-pressed", String(t === tab)));
+      apply();
+      document.dispatchEvent(new CustomEvent("verb-filter", { detail: kind }));
+    });
+  }
+}
+
+const verbPractice = document.querySelector("[data-verb-practice]");
+if (verbPractice) {
+  getJson("verbs.json").then(verbs => startVerbPractice(verbPractice, verbs)).catch(() => {
+    verbPractice.replaceChildren(el("p", {}, "The verbs did not load. Reload the page to try again."));
+  });
+}
+
+function startVerbPractice(container, verbs) {
+  let kind = "all";
+  let right = 0;
+  let total = 0;
+  let last = null;
+  document.addEventListener("verb-filter", event => {
+    kind = event.detail;
+    next();
+  });
+
+  // Verbs you miss get more weight, verbs you know well get less.
+  const weight = verb => {
+    const record = state.verbs[verb.slug] ?? { right: 0, wrong: 0 };
+    return Math.max(1, 1 + record.wrong * 3 - record.right);
+  };
+
+  const pick = () => {
+    const pool = verbs.filter(v => (kind === "all" || (kind === "regular") === v.regular) && v.slug !== last);
+    let roll = Math.random() * pool.reduce((sum, v) => sum + weight(v), 0);
+    for (const verb of pool) {
+      roll -= weight(verb);
+      if (roll <= 0) return verb;
+    }
+    return pool[0];
+  };
+
+  const next = () => {
+    const verb = pick();
+    if (!verb) return;
+    last = verb.slug;
+    const pastInput = el("input", { type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: "false", "aria-label": "Past" });
+    const partInput = el("input", { type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: "false", "aria-label": "Past participle" });
+    const feedback = el("p", { class: "feedback", role: "status" }, "Press Enter to check, and Enter again for the next verb.");
+    const nextButton = button("Next verb", next, { class: "button button-small button-main", hidden: true });
+    const check = () => {
+      if (!nextButton.hidden) return next();
+      const pastOk = sameAnswer(pastInput.value, verb.past);
+      const partOk = sameAnswer(partInput.value, verb.participle);
+      pastInput.classList.toggle("ok", pastOk);
+      pastInput.classList.toggle("bad", !pastOk);
+      partInput.classList.toggle("ok", partOk);
+      partInput.classList.toggle("bad", !partOk);
+      const record = state.verbs[verb.slug] ?? { right: 0, wrong: 0 };
+      total++;
+      if (pastOk && partOk) {
+        right++;
+        record.right++;
+        feedback.className = "feedback ok";
+        feedback.textContent = "Correct.";
+      } else {
+        record.wrong++;
+        feedback.className = "feedback bad";
+        feedback.textContent = `${verb.base} → ${verb.past.join(" / ")} → ${verb.participle.join(" / ")}`;
+      }
+      state.verbs[verb.slug] = record;
+      save();
+      speak(`${verb.base}, ${verb.past[0]}, ${verb.participle[0]}`);
+      if (verb.memory) memory.replaceChildren(sayButton(verb.memory), verb.memory);
+      checkButton.hidden = true;
+      nextButton.hidden = false;
+      score.textContent = `${right} of ${total} right in this session`;
+      // Focus stays in the input: pressing Enter again goes to the next verb.
+    };
+    const checkButton = button("Check", check, { class: "button button-small button-main" });
+    for (const input of [pastInput, partInput]) {
+      input.addEventListener("keydown", event => { if (event.key === "Enter") check(); });
+    }
+    const score = el("p", { class: "status" }, total ? `${right} of ${total} right in this session` : "");
+    const memory = el("p", { class: "card-example" });
+    container.replaceChildren(
+      el("p", { class: "card-term" }, sayButton(verb.base), verb.base),
+      el("p", { class: "card-meaning" }, verb.meaning),
+      el("div", { class: "verb-inputs" },
+        el("label", {}, "Past", pastInput),
+        el("label", {}, "Past participle", partInput)),
+      el("p", { class: "controls" }, checkButton, nextButton,
+        el("a", { href: `verbs/${verb.slug}/`, class: "button button-small" }, "See the verb")),
+      feedback,
+      memory,
+      score);
+    pastInput.focus({ preventScroll: true });
+  };
+
+  next();
+}

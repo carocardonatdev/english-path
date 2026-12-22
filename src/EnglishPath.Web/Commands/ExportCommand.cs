@@ -61,6 +61,8 @@ public static class ExportCommand
             "grammar/",
             "vocabulary/",
             "progress/",
+            "verbs/",
+            .. catalog.Verbs.Select(v => $"verbs/{v.Slug}/"),
             .. catalog.Units.Select(u => $"units/{u.Slug}/"),
             .. catalog.Lessons.Select(l => $"units/{l.Id}/"),
             .. catalog.Grammar.Select(g => $"grammar/{g.Slug}/"),
@@ -73,6 +75,7 @@ public static class ExportCommand
 
         await SaveAsync(client, "course.json", Path.Combine(output, "course.json"));
         await SaveAsync(client, "vocab.json", Path.Combine(output, "vocab.json"));
+        await SaveAsync(client, "verbs.json", Path.Combine(output, "verbs.json"));
         await SaveAsync(client, "not-found", Path.Combine(output, "404.html"), allowNotFound: true);
         await app.StopAsync();
 

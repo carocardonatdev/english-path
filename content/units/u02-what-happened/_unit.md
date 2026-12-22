@@ -13,6 +13,8 @@ grammar: [past-simple, irregular-verbs, ed-endings]
 - Hacer y responder preguntas en pasado (*Did you...? What did you...?*).
 - Pronunciar bien *worked, played, started*, que suenan distinto.
 
+> 📘 Practica todos los verbos, con su pasado, participio y ejemplos, en la sección [Verbs](verbs/).
+
 ## Palabras de la unidad
 
 ```vocab

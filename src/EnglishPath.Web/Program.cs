@@ -9,7 +9,7 @@ try
         case "validate":
             var catalog = ContentLoader.Load(ContentLocator.Find(Directory.GetCurrentDirectory()));
             Console.WriteLine($"Content is valid: {catalog.Units.Count} units, {catalog.Lessons.Count} lessons, " +
-                $"{catalog.Grammar.Count} grammar pages.");
+                $"{catalog.Grammar.Count} grammar pages, {catalog.Verbs.Count} verbs.");
             return 0;
         case "export":
             return await ExportCommand.RunAsync(args[1..]);
